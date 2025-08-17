@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head><%- include('../partials/head.ejs'); %>     <title>Kopen Buy - Tecnología de Última Generación</title>
+</head>
+
+<body>
+<header><%- include('../partials/header.ejs'); %> </header>
+    <!-- Modal Login -->
+ <div><%- include('../partials/logueo.ejs'); %></div>
+
+    <!-- Modal Registro -->
+   <div><%- include('../partials/registro.ejs'); %></div>
+
+    <main class="landing-container">
+        <!-- Sección Banner -->
+        <section class="product-carousel mb-5">
+            <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+                <!--Indicadores-->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+                </div>
+
+                <!--Slide-->
+                <div class="carousel-inner rounded-3 overflow-hidden">
+                    <!--Oferta 1-->
+                    <div class="carousel-item active">
+                        <div class="d-block w-100 bg-success bg-opacity-10 p-5" style="height: 400px;">
+                            <div class="container h-100">
+                                <div class="row h-100 align-items-center">
+                                    <div class="col-md-6">
+                                        <span class="badge bg-danger mb-3">OFERTA LIMITADA</span>
+                                        <h2 class="display-5 fw-bold mb-3">Control Gamer</h2>
+                                        <p class="lead mb-4">hasta 30% de descuento en todos los dispositivos Gamer</p>
+                                        <a href="#" class="btn btn-success btn-lg px-4">Ver oferta</a>
+                                    </div>
+                                    <div class="col-md-3 d-none d-md-block">
+                                        <img src="assests/imagenes/Control-Gamer.png" class="img-fluid" alt="Control"
+                                            loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Oferta 2-->
+                    <div class="carousel-item ">
+                        <div class="d-block w-100 bg-success bg-opacity-10 p-5" style="height: 400px;">
+                            <div class="container h-100">
+                                <div class="row h-100 align-items-center">
+                                    <div class="col-md-6">
+                                        <span class="badge bg-danger mb-3">Nuevos Productos</span>
+                                        <h2 class="display-5 fw-bold mb-3">Audifonos</h2>
+                                        <p class="lead mb-4">Nuevos Auriculares bluethoot</p>
+                                        <a href="#" class="btn btn-success btn-lg px-4">Ver Productos</a>
+                                    </div>
+                                    <div class="col-md-3 d-none d-md-block">
+                                        <img src="assests/imagenes/Auriculares.png" class="img-fluid" alt="Control"
+                                            loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--oferta 3-->
+                    <div class="carousel-item ">
+                        <div class="d-block w-100 bg-success bg-opacity-10 p-5" style="height: 400px;">
+                            <div class="container h-100">
+                                <div class="row h-100 align-items-center">
+                                    <div class="col-md-6">
+                                        <span class="badge bg-danger mb-3">OFERTA LIMITADA</span>
+                                        <h2 class="display-5 fw-bold mb-3">Laptops Gamer</h2>
+                                        <p class="lead mb-4">hasta 30% de descuento en todos los dispositivos Gamer</p>
+                                        <a href="#" class="btn btn-success btn-lg px-4">Ver oferta</a>
+                                    </div>
+                                    <div class="col-md-3 d-none d-md-block">
+                                        <img src="assests/imagenes/Laptop-Gamer-Carousel.png" class="img-fluid"
+                                            alt="Control" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Controles-->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Categorías -->
+       <section><%- include('../partials/categorias.ejs'); %></section>
+       
+        <!--Seccion Productos Destacados - Productos con Menos Stock-->
+        <section class="py-5 product-section">
+            <div class="container">
+                <h2 class="text-center mb-5 fade-in-scroll">Productos Destacados</h2>
+                <div class="row g-4">
+                    <% if (products && products.length > 0) { %>
+                        <% 
+                        const productosConStock = products.filter(p => p.stock > 0);
+                        const productosDestacados = productosConStock
+                            .sort((a, b) => a.stock - b.stock)
+                            .slice(0, 3); // Tomar solo los 3 con menos stock
+                        %>
+                        
+                        <% productosDestacados.forEach((product, index) => { %>
+                            <div class="col-md-6 col-lg-3">
+                                <div class="card product-card h-100 shadow-sm border-0 rounded-3 overflow-hidden fade-in-scroll" 
+                                     style="transition-delay: <%= (index + 1) * 0.1 %>s;">
+                                    <!-- Imagen del producto -->
+                                    <div class="product-image-container position-relative">
+                                        <% if (product.imagen) { %>
+                                            <img src="<%= product.imagen %>" 
+                                                 alt="<%= product.nombre %>" 
+                                                 class="card-img-top product-image" loading="lazy">
+                                        <% } else { %>
+                                            <div class="product-placeholder bg-light d-flex align-items-center justify-content-center">
+                                                <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
+                                            </div>
+                                        <% } %>
+                                        
+                                        <!-- Badge de stock bajo -->
+                                        <% if (product.stock <= 5) { %>
+                                            <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2">
+                                                ¡Últimas <%= product.stock %> unidades!
+                                            </span>
+                                        <% } else { %>
+                                            <span class="badge bg-success position-absolute top-0 start-0 m-2">
+                                                En Stock
+                                            </span>
+                                        <% } %>
+                                    </div>
+                                    
+                                    <!-- Contenido de la card -->
+                                    <div class="card-body d-flex flex-column">
+                                        <h5 class="card-title fw-bold"><%= product.nombre %></h5>
+                                        <% if (product.titulo) { %>
+                                            <small class="text-muted mb-2"><%= product.titulo %></small>
+                                        <% } %>
+                                        <p class="card-text text-muted flex-grow-1">
+                                            <%= product.descripcion || 'Sin descripción disponible' %>
+                                        </p>
+                                        <div class="mt-auto">
+                                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                                <div class="price-info">
+                                                    <% 
+                                                        const precioOriginal = product.precioPesos || 0;
+                                                        const descuento = product.descuento || 0;
+                                                        const precioFinal = precioOriginal * (1 - descuento / 100);
+                                                    %>
+                                                    <strong class="h5 text-success mb-0 fw-bold">
+                                                        $<%= precioFinal.toLocaleString('es-CO') %>
+                                                    </strong>
+                                                    <% if (descuento > 0) { %>
+                                                        <div class="text-decoration-line-through text-muted small">
+                                                            $<%= precioOriginal.toLocaleString('es-CO') %>
+                                                        </div>
+                                                        <small class="badge bg-warning text-dark">
+                                                            -<%= descuento %>%
+                                                        </small>
+                                                    <% } %>
+                                                </div>
+                                                <small class="text-muted">
+                                                    Stock: <span class="fw-semibold text-<%= product.stock <= 5 ? 'warning' : 'success' %>">
+                                                        <%= product.stock %>
+                                                    </span>
+                                                </small>
+                                            </div>
+                                            <button class="btn btn-success w-100 fw-semibold rounded-pill">
+                                                <i class="bi bi-eye me-2"></i>
+                                                Ver Detalles
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <!-- Productos estáticos como fallback -->
+                        <div class="col-md-6 col-lg-3">
+                            <div class="card product-card fade-in-scroll" style="transition-delay: 0.1s;">
+                                <img src="assests/imagenes/Teclado.jpg" class="card-img-top product-image"
+                                    alt="Teclado 60% RGB" loading="lazy">
+                                <div class="card-body">
+                                    <h5 class="card-title">Teclado 60% RGB</h5>
+                                    <p class="card-text text-muted">Teclado mecanico de 60% con luces RGB incorporadas</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="badge bg-success">En Stock</span>
+                                        <span class="fw-bold">$250.000</span>
+                                    </div>
+                                </div>
+                                <div class="card-footer bg-white border-0">
+                                    <button class="btn btn-success w-100" onclick="verDetalles('p1')">Ver Detalles</button>
+                                </div>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <!-- Producto "Ver más..." siempre al final -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card product-card h-100 position-relative fade-in-scroll"
+                            style="transition-delay: 0.4s;">
+                            <a href="#" class="text-decoration-none stretched-link" id="see-more-card">
+                                <div
+                                    class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-dark bg-opacity-40">
+                                    <h5 class="text-white m-0">Ver más...</h5>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Productos de Base de Datos MODERNIZADA -->
+        <section class="py-5 product-section">
+          <div class="container my-4">
+            <h1 class="mb-5 text-center fw-bold">Productos</h1>
+            
+            <% if (!products || products.length === 0) { %>
+              <div class="alert alert-info text-center rounded-3">
+                <i class="bi bi-info-circle me-2"></i>
+                No hay productos disponibles.
+              </div>
+            <% } else { %>
+              <%
+                const categorias = {};
+                products.forEach(p => {
+                  const cat = p.categoria || 'Sin categoría';
+                  if (!categorias[cat]) categorias[cat] = [];
+                  categorias[cat].push(p);
+                });
+              %>
+              
+              <% Object.keys(categorias).forEach(categoria => { %>
+                <div class="category-section mb-5">
+                  <h3 class="category-title mb-4 text-primary fw-semibold">
+                    <%= categoria %>
+                  </h3>
+                  
+                  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                    <% categorias[categoria].forEach(product => { %>
+                      <div class="col">
+                        <div class="card product-card h-100 shadow-sm border-0 rounded-3 overflow-hidden">
+                          <!-- Imagen del producto -->
+                          <div class="product-image-container position-relative">
+                            <% if (product.imagen) { %>
+                              <img src="<%= product.imagen %>" 
+                                   alt="<%= product.nombre %>" 
+                                   class="card-img-top product-image">
+                            <% } else { %>
+                              <div class="product-placeholder bg-light d-flex align-items-center justify-content-center">
+                                <i class="bi bi-image text-muted" style="font-size: 2rem;"></i>
+                              </div>
+                            <% } %>
+                            
+                            <!-- Badge de stock -->
+                            <% if (product.stock > 0) { %>
+                              <span class="badge bg-success position-absolute top-0 start-0 m-2">
+                                En Stock
+                              </span>
+                            <% } else { %>
+                              <span class="badge bg-danger position-absolute top-0 start-0 m-2">
+                                Agotado
+                              </span>
+                            <% } %>
+                          </div>
+                          
+                          <!-- Contenido de la card -->
+                          <div class="card-body d-flex flex-column p-3">
+                            <!-- Título del producto -->
+                            <h6 class="card-title fw-bold mb-1 text-dark">
+                              <%= product.nombre %>
+                            </h6>
+                            
+                            <!-- Subtítulo -->
+                            <% if (product.titulo) { %>
+                              <small class="text-muted mb-2 d-block">
+                                <%= product.titulo %>
+                              </small>
+                            <% } %>
+                            
+                            <!-- Descripción -->
+                            <p class="card-text text-muted small mb-3 flex-grow-1">
+                              <%= product.descripcion || 'Sin descripción disponible' %>
+                            </p>
+                            
+                            <!-- Sección de precio y stock -->
+                            <div class="product-footer mt-auto">
+                              <div class="price-section mb-3">
+                                <% 
+                                  const precioOriginal = product.precioPesos || 0;
+                                  const descuento = product.descuento || 0;
+                                  const precioFinal = precioOriginal * (1 - descuento / 100);
+                                %>
+                                
+                                <div class="d-flex align-items-center justify-content-between">
+                                  <div class="price-info">
+                                    <strong class="h5 text-success mb-0 fw-bold">
+                                      $<%= precioFinal.toLocaleString('es-CO') %>
+                                    </strong>
+                                    
+                                    <% if (descuento > 0) { %>
+                                      <div class="text-decoration-line-through text-muted small">
+                                        $<%= precioOriginal.toLocaleString('es-CO') %>
+                                      </div>
+                                      <small class="badge bg-warning text-dark">
+                                        -<%= descuento %>%
+                                      </small>
+                                    <% } %>
+                                  </div>
+                                  
+                                  <small class="text-muted">
+                                    Stock: <span class="fw-semibold"><%= product.stock || 0 %></span>
+                                  </small>
+                                </div>
+                              </div>
+                              
+                              <!-- Botón de acción -->
+                              <button class="btn btn-success w-100 fw-semibold rounded-pill" 
+                                      <%= product.stock <= 0 ? 'disabled' : '' %>>
+                                <i class="bi bi-eye me-2"></i>
+                                Ver Detalles
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    <% }) %>
+                  </div>
+                </div>
+              <% }) %>
+              
+              <!-- Sección "Ver más" si hay muchos productos -->
+              <% if (products.length > 12) { %>
+                <div class="text-center mt-5">
+                  <div class="card bg-dark text-white rounded-3 d-inline-block" style="min-width: 200px;">
+                    <div class="card-body py-4 px-5">
+                      <h5 class="card-title text-center mb-3">Ver más...</h5>
+                      <button class="btn btn-outline-light fw-semibold">
+                        Explorar todos los productos
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              <% } %>
+            <% } %>
+          </div>
+        </section>
+
+        <!--Seccion Testimonios-->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">Lo que dicen nuestros clientes</h2>
+                <div class="row">
+                    <!-- Testimonio 1 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="card p-4 h-100">
+                            <div class="d-flex mb-3">
+                                <i class="bi bi-person"></i>
+                                <div>
+                                    <h5 class="mb-0">Ana Pérez</h5>
+                                    <div class="text-warning">
+                                        ★★★★★
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">"¡La mejor laptop que he tenido! Entrega rápida y buen soporte."</p>
+                        </div>
+                    </div>
+                    <!-- Testimonio 2 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="card p-4 h-100">
+                            <div class="d-flex mb-3">
+                                <i class="bi bi-person"></i>
+                                <div>
+                                    <h5 class="mb-0">Carlos Gómez</h5>
+                                    <div class="text-warning">
+                                        ★★★★☆
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">"Excelente relación calidad-precio en los smartphones."</p>
+                        </div>
+                    </div>
+                    <!-- Testimonio 3 -->
+                    <div class="col-md-4 mb-4">
+                        <div class="card p-4 h-100">
+                            <div class="d-flex mb-3">
+                                <i class="bi bi-person"></i>
+                                <div>
+                                    <h5 class="mb-0">María Rodríguez</h5>
+                                    <div class="text-warning">
+                                        ★★★★★
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">"Los audífonos superaron mis expectativas. ¡100% recomendados!"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Newsletter -->
+        <section class="py-5 bg-secondary text-white">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <h3>Suscríbete a nuestro boletín</h3>
+                        <p>Recibe ofertas exclusivas y noticias sobre tus productos favoritos</p>
+                    </div>
+                    <div class="col-md-6">
+                        <form class="input-group">
+                            <input type="email" class="form-control" placeholder="Tu email" required>
+                            <button class="btn btn-primary" type="submit">Suscribirse</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+      <footer><%- include('../partials/footer.ejs'); %></footer>
+      
+      <!-- CSS personalizado para el estilo moderno -->
+      <style>
+      .product-card {
+        transition: all 0.3s ease;
+        background: white;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important;
+      }
+
+      .product-image-container {
+        height: 200px;
+        overflow: hidden;
+      }
+
+      .product-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+
+      .product-card:hover .product-image {
+        transform: scale(1.05);
+      }
+
+      .product-placeholder {
+        height: 200px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      }
+
+      .category-title {
+        position: relative;
+        padding-bottom: 10px;
+      }
+
+      .category-title::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(90deg, #198754 0%, #20c997 100%);
+        border-radius: 2px;
+      }
+
+      .btn-success {
+        background: linear-gradient(135deg, #198754 0%, #20c997 100%);
+        border: none;
+        transition: all 0.3s ease;
+      }
+
+      .btn-success:hover {
+        background: linear-gradient(135deg, #157347 0%, #0f5132 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 15px rgba(25, 135, 84, 0.3);
+      }
+
+      .btn-success:disabled {
+        background: #6c757d;
+        opacity: 0.6;
+      }
+
+      .badge {
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .price-info {
+        line-height: 1.2;
+      }
+
+      @media (max-width: 576px) {
+        .product-image-container {
+          height: 160px;
+        }
+        
+        .card-body {
+          padding: 1rem !important;
+        }
+        
+        .h5 {
+          font-size: 1.1rem;
+        }
+      }
+      </style>
+      
+      <script></script>
+  
+</body>
+
+</html>

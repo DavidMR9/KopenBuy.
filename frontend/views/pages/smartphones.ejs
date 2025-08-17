@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+   
+    <title>Smartphones - Kopen Buy</title>
+     <link rel="stylesheet" href="assets/css/style.css">
+<%- include('../partials/head.ejs'); %>
+    <style>
+        .category-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assets/imagenes/smartphones-banner.jpg');
+        }
+    </style>
+</head>
+<header><%- include('../partials/header.ejs'); %> </header>
+    <!-- Modal Login -->
+ <div><%- include('../partials/logueo.ejs'); %></div>
+
+
+    <!-- Modal Registro -->
+   <div><%- include('../partials/registro.ejs'); %></div>
+    <%- include('../partials/categorias.ejs'); %>
+
+                                <h2 class="text-center mb-5">Productos de smartphones</h2>
+
+
+<body>
+    
+    <main>
+
+        <!-- Productos -->
+        <section class="container mb-5">
+            <div class="row g-4">
+                <!-- Producto 1 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/Xiaomi-redmi-smartphones.png" class="card-img-top" alt="Xiaomi Redmi">
+                        <div class="card-body">
+                            <h5 class="card-title">Xiaomi Redmi Note 14</h5>
+                            <p class="card-text">6.67", 128GB, 6GB RAM, Cámara 108MP</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">EN STOCK</span>
+                                <span class="fw-bold">$648.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/motorola-g55-smartpones.png" class="card-img-top" alt="Motorola G55">
+                        <div class="card-body">
+                            <h5 class="card-title">Motorola G55</h5>
+                            <p class="card-text">256GB, 8GB RAM, Pantalla AMOLED</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">EN STOCK</span>
+                                <span class="fw-bold">$800.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/SAMSUNG-GALAXY-S25-smartphone.png" class="card-img-top" alt="Samsung Galaxy">
+                        <div class="card-body">
+                            <h5 class="card-title">Samsung Galaxy S24</h5>
+                            <p class="card-text">Dual SIM, 128GB, 8GB RAM</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">EN STOCK</span>
+                                <span class="fw-bold">$2'179.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Características específicas de smartphones -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">Características importantes en smartphones</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <i class="bi bi-phone fs-1 text-primary mb-3"></i>
+                            <h4>Pantalla</h4>
+                            <p>AMOLED o IPS con alta resolución y tasa de refresco.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <i class="bi bi-camera fs-1 text-primary mb-3"></i>
+                            <h4>Cámara</h4>
+                            <p>Múltiples lentes y capacidades de fotografía profesional.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <i class="bi bi-battery-full fs-1 text-primary mb-3"></i>
+                            <h4>Batería</h4>
+                            <p>4000mAh o más para mayor duración y carga rápida.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+          <footer><%- include('../partials/footer.ejs'); %></footer>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>Audio - Kopen Buy</title>
+    <link rel="stylesheet" href="assests/css/style.css">
+    <%- include('../partials/head.ejs'); %> 
+    <style>
+        .category-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assests/imagenes/audio-banner.jpg');
+        }
+    </style>
+</head>
+<header><%- include('../partials/header.ejs'); %> </header>
+<!-- Modal Login -->
+<div><%- include('../partials/logueo.ejs'); %></div>
+
+<!-- Modal Registro -->
+<div><%- include('../partials/registro.ejs'); %></div>
+<!--Seccion Productos audios-->      
+<section><%- include('../partials/categorias.ejs'); %></section>
+
+<h2 class="text-center mb-5">Productos de audio</h2>
+
+<body>
+    <!-- Navbar similar pero con Audio activo -->
+    <main>
+        <!-- Productos -->
+        <section class="container mb-5">
+            <div class="row g-4">
+                <!-- Producto 1 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/Audifonos-audio.png" class="card-img-top"
+                            alt="Audífonos Sleve">
+                        <div class="card-body">
+                            <h5 class="card-title">Audífonos Sleve Evo</h5>
+                            <p class="card-text">2da Generación, cancelación de ruido</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">EN STOCK</span>
+                                <span class="fw-bold">$124.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/Jbl-Flip-6-audio.png" class="card-img-top"
+                            alt="Parlante JBL">
+                        <div class="card-body">
+                            <h5 class="card-title">Parlante JBL Flip 6</h5>
+                            <p class="card-text">Resistente al agua, 30W, Bluetooth</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">EN STOCK</span>
+                                <span class="fw-bold">$440.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/Microfono-k8-audio.png" class="card-img-top"
+                            alt="Micrófono K8">
+                        <div class="card-body">
+                            <h5 class="card-title">Micrófono K8</h5>
+                            <p class="card-text">Inalámbrico para celular, USB-C</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">EN STOCK</span>
+                                <span class="fw-bold">$22.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guía de compra -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">Guía para elegir audio</h2>
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <h4><i class="bi bi-headphones me-2"></i>Auriculares</h4>
+                        <p>Considera si prefieres over-ear, on-ear o in-ear, conexión inalámbrica o con
+                            cable, y cancelación de ruido activa.</p>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <h4><i class="bi bi-speaker me-2"></i>Parlantes</h4>
+                        <p>Potencia en vatios, conectividad, resistencia al agua y duración de batería para
+                            portátiles.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer><%- include('../partials/footer.ejs'); %></footer>
+</body>
+</html>

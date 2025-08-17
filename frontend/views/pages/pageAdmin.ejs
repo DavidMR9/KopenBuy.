@@ -1,0 +1,462 @@
+head>
+    <meta name="description" content="Panel de administración de Kopen Buy - Gestión de productos, pedidos y clientes">
+    <title>Panel de Administración - Kopen Buy</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href=".../assests/css/admin.css">
+
+</head>
+
+<body class="bg-light">
+    <header class="admin-header sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <button class="btn btn-link d-md-none me-2 text-white" id="sidebarToggle">
+                    <i class="bi bi-list" style="font-size: 1.5rem;"></i>
+                </button>
+                <a class="navbar-brand fw-bold" href="#">
+                    <i class="bi bi-bag-check me-2"></i>Kopen Buy Admin
+                </a>
+                <div class="d-flex align-items-center ms-auto">
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+                            id="userDropdown" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-2 fs-5"></i>
+                            <span>Administrador</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+                            <li>
+                                <a href="#" class="dropdown-item" data-bs-toggle="offcanvas"
+                                    data-bs-target="#profileConfigOffcanvas">
+                                    <i class="bi bi-gear me-2"></i> Configuración
+                                </a>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><button id="logout-btn" class="dropdown-item text-danger">
+                                    <i class="bi bi-box-arrow-right me-2"></i> Cerrar Sesión
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-2 col-md-3 sidebar p-0" id="sidebar">
+                <div class="text-center p-4 border-bottom">
+                    <i class="bi bi-person-circle fs-1 text-success"></i>
+                    <h5 class="mt-2 mb-1">Administrador</h5>
+                    <small class="text-muted">admin@kopenbuy.com</small>
+                </div>
+                <div class="list-group list-group-flush rounded-0">
+                    <a href="#" class="list-group-item list-group-item-action active">
+                        <i class="bi bi-boxes me-2"></i> Productos
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <i class="bi bi-cart me-2"></i> Pedidos
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <i class="bi bi-people me-2"></i> Clientes
+                    </a>
+                    <a href="#" class="list-group-item list-group-item-action">
+                        <i class="bi bi-graph-up me-2"></i> Estadísticas
+                    </a>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-10 col-md-9 ms-sm-auto px-md-4 py-4 main-content" id="mainContent">
+                <div
+                    class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h2 class="h3 fw-bold text-success">
+                        <i class="bi bi-box-seam me-2"></i>Gestión de Productos
+                    </h2>
+                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addProductModal">
+                        <i class="bi bi-plus-circle me-1"></i> Nuevo Producto
+                    </button>
+                </div>
+
+                <!-- Products Table -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-success">
+                                    <tr>
+                                        <th class="ps-4">ID</th>
+                                        <th>Producto</th>
+                                        <th>Categoría</th>
+                                        <th class="text-center">Stock</th>
+                                        <th>Precio</th>
+                                        <th>Estado</th>
+                                        <th class="text-end pe-4">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productsTable">
+                                    <!-- Product rows will be inserted here by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav aria-label="Product pagination">
+                    <ul class="pagination justify-content-center" id="paginationContainer">
+                        <!-- Los botones de paginación se generarán dinámicamente con JavaScript -->
+                    </ul>
+                </nav>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Ver Producto -->
+    <div class="modal fade" id="viewProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Detalles del Producto</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <img id="viewProductImage" src="ImagenProducto" alt="Imagen del producto"
+                                class="img-fluid rounded mb-3" style="max-height: 200px;">
+                            <div class="d-flex justify-content-center gap-2 mb-3">
+                                <span class="badge bg-primary" id="viewProductCategory"></span>
+                                <span class="badge bg-success" id="viewProductStatus"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h4 id="viewProductName"></h4>
+                            <p class="text-muted mb-4" id="viewProductDescription"></p>
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <h6 class="text-muted">ID</h6>
+                                    <p id="viewProductId"></p>
+                                </div>
+                                <div class="col-6">
+                                    <h6 class="text-muted">Precio</h6>
+                                    <p id="viewProductPrice"></p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <h6 class="text-muted">Stock</h6>
+                                    <p id="viewProductStock"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Editar Producto -->
+    <div class="modal fade" id="editProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Editar Producto</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <form id="editProductForm">
+                    <div class="modal-body">
+                        <input type="hidden" id="editProductId">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="editProductName" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="editProductName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editProductCategory" class="form-label">Categoría</label>
+                                    <select class="form-select" id="editProductCategory" required>
+                                        <option value="laptops">Laptops</option>
+                                        <option value="smartphones">Smartphones</option>
+                                        <option value="audio">Audio</option>
+                                        <option value="gaming">Gaming</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="editProductPrice" class="form-label">Precio</label>
+                                    <input type="number" class="form-control" id="editProductPrice" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="editProductStock" class="form-label">Stock</label>
+                                    <input type="number" class="form-control" id="editProductStock" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editProductStatus" class="form-label">Estado</label>
+                            <select class="form-select" id="editProductStatus" required>
+                                <option value="active">Activo</option>
+                                <option value="inactive">Inactivo</option>
+                                <option value="out-of-stock">Agotado</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editProductDescription" class="form-label">Descripción</label>
+                            <textarea class="form-control" id="editProductDescription" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Eliminar Producto -->
+    <div class="modal fade" id="deleteProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Confirmar Eliminación</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>¿Estás seguro de eliminar el producto <strong id="productToDeleteName"></strong>?</p>
+                    <p class="text-muted">Esta acción no se puede deshacer.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-danger" id="confirmDelete">Eliminar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar Producto -->
+    <div class="modal fade" id="addProductModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">Agregar Nuevo Producto</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <form id="addProductForm">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="addProductName" class="form-label">Nombre*</label>
+                                    <input type="text" class="form-control" id="addProductName" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="addProductCategory" class="form-label">Categoría*</label>
+                                    <select class="form-select" id="addProductCategory" required>
+                                        <option value="" selected disabled>Seleccione...</option>
+                                        <option value="laptops">Laptops</option>
+                                        <option value="smartphones">Smartphones</option>
+                                        <option value="audio">Audio</option>
+                                        <option value="gaming">Gaming</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="addProductPrice" class="form-label">Precio*</label>
+                                    <input type="number" class="form-control" id="addProductPrice" min="0" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="addProductStock" class="form-label">Stock*</label>
+                                    <input type="number" class="form-control" id="addProductStock" min="0" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="addProductStatus" class="form-label">Estado*</label>
+                                    <select class="form-select" id="addProductStatus" required>
+                                        <option value="active">Activo</option>
+                                        <option value="inactive">Inactivo</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="addProductImage" class="form-label">Imagen</label>
+                                    <input type="file" class="form-control" id="addProductImage" accept="image/*">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addProductDescription" class="form-label">Descripción*</label>
+                            <textarea class="form-control" id="addProductDescription" rows="3" required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-success">Agregar Producto</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal Alerta de funcion-->
+    <div class="modal fade" id="customAlertModal" tabindex="-1" aria-labelledby="customAlertModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-white">
+                    <h5 class="modal-title" id="customAlertModalLabel">
+                        <i class="bi bi-exclamation-triangle me-2"></i> Atención
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="customAlertMessage"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal de Configuración de Perfil (Lateral) -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="profileConfigOffcanvas"
+        aria-labelledby="profileConfigOffcanvasLabel">
+        <div class="offcanvas-header bg-primary text-white">
+            <h5 class="offcanvas-title" id="profileConfigOffcanvasLabel">Configuración de Perfil</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action active" data-bs-toggle="tab"
+                    data-bs-target="#generalTab">General</a>
+                <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="tab"
+                    data-bs-target="#securityTab">Seguridad</a>
+                <a href="#" class="list-group-item list-group-item-action" data-bs-toggle="tab"
+                    data-bs-target="#notificationsTab">Notificaciones</a>
+            </div>
+            <div class="tab-content mt-3">
+                <div class="tab-pane fade show active" id="generalTab">
+                    <h5>Información General</h5>
+                    <form id="generalSettingsForm">
+                        <div class="mb-3 text-center">
+                            <img src="assets/imagenes/admin_profile.png" alt="Foto de perfil"
+                                class="rounded-circle mb-2" width="120" height="120" id="profilePicture">
+                            <label for="changeProfilePicture" class="btn btn-sm btn-secondary">
+                                <i class="bi bi-camera"></i> Cambiar Foto
+                            </label>
+                            <input type="file" id="changeProfilePicture" style="display: none;" accept="image/*">
+                        </div>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="name" value="Administrador">
+                        </div>
+                        <div class="mb-3">
+                            <label for="companyName" class="form-label">Nombre de la Empresa</label>
+                            <input type="text" class="form-control" id="companyName" value="Kopen Buy">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" value="admin@kopenbuy.com">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    </form>
+                </div>
+                <div class="tab-pane fade" id="securityTab">
+                    <h5>Cambiar Contraseña</h5>
+                    <form id="securitySettingsForm">
+                        <div class="mb-3">
+                            <label for="currentPassword" class="form-label">Contraseña Actual</label>
+                            <input type="password" class="form-control" id="currentPassword">
+                        </div>
+                        <div class="mb-3">
+                            <label for="newPassword" class="form-label">Nueva Contraseña</label>
+                            <input type="password" class="form-control" id="newPassword">
+                        </div>
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirmar Nueva Contraseña</label>
+                            <input type="password" class="form-control" id="confirmPassword">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Cambiar Contraseña</button>
+                    </form>
+                </div>
+                <div class="tab-pane fade" id="notificationsTab">
+                    <h5>Preferencias de Notificación</h5>
+                    <form id="notificationSettingsForm">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="" id="emailNotifications" checked>
+                            <label class="form-check-label" for="emailNotifications">
+                                Notificaciones por Email
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="" id="pushNotifications">
+                            <label class="form-check-label" for="pushNotifications">
+                                Notificaciones Push
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Guardar Preferencias</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+    <footer class="footer bg-dark text-white py-4 mt-4">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5 class="mb-3"><i class="bi bi-bag-check text-success me-2"></i>Kopen Buy Admin</h5>
+                    <p class="mb-0 text-white-50">Panel de administración para la tienda de tecnología Kopen Buy</p>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="mb-3">Enlaces</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="PaginaPrincipal.html" class="text-white-50 text-decoration-none"><i
+                                    class="bi bi-arrow-right-short text-success"></i> Tienda Principal</a></li>
+                        <li class="mb-2"><a href="#" class="text-white-50 text-decoration-none"><i
+                                    class="bi bi-arrow-right-short text-success"></i> Documentación</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h5 class="mb-3">Soporte</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-envelope text-success me-2"></i> soporte@kopenbuy.com</li>
+                        <li class="mb-2"><i class="bi bi-telephone text-success me-2"></i> +123 456 7890</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-success bg-opacity-25">
+            <div class="text-center">
+                <p class="mb-0 small text-white-50">&copy; 2025 Kopen Buy. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/JS/admin.js"></script>
+</body>
+
+</html>

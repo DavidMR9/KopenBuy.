@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <%- include('../partials/head.ejs'); %> 
+    <title>Laptops - Kopen Buy</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        .category-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('assets/imagenes/laptops-banner.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 40px;
+        }
+        .product-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+
+<body>
+  <header><%- include('../partials/header.ejs'); %> </header>
+    <!-- Modal Login -->
+ <div><%- include('../partials/logueo.ejs'); %></div>
+
+
+    <!-- Modal Registro -->
+   <div><%- include('../partials/registro.ejs'); %></div>
+  
+         <section><%- include('../partials/categorias.ejs'); %></section>
+
+<h2 class="text-center mb-5">Productos de laptops</h2>
+
+
+    <main>
+
+        <!-- Productos -->
+        <section class="container mb-5">
+            <div class="row g-4">
+                <!-- Producto 1 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/Laptop-Asus-Laptops.png" class="card-img-top" alt="Laptop Asus">
+                        <div class="card-body">
+                            <h5 class="card-title">Laptop Asus Vivobook</h5>
+                            <p class="card-text">Procesador Intel i5, SSD 512GB, Pantalla Full HD</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-warning">CASI AGOTADO</span>
+                                <span class="fw-bold">$2'250.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 2 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/laptop-hp-laptops.png" class="card-img-top" alt="Laptop HP">
+                        <div class="card-body">
+                            <h5 class="card-title">Notebook HP 15.6"</h5>
+                            <p class="card-text">Intel Celeron, 8GB RAM, SSD 256GB</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">EN STOCK</span>
+                                <span class="fw-bold">$810.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 3 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/Lenovo-laptops.png" class="card-img-top" alt="Laptop Lenovo">
+                        <div class="card-body">
+                            <h5 class="card-title">Lenovo V14 G3</h5>
+                            <p class="card-text">Core i7, 16GB RAM, SSD 512GB</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">EN STOCK</span>
+                                <span class="fw-bold">$2'500.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Producto 4 -->
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card h-100">
+                        <img src="assests/imagenes/Laptop-Gamer-Carousel.png" class="card-img-top" alt="Laptop Gamer">
+                        <div class="card-body">
+                            <h5 class="card-title">Laptop Gamer Avanzada</h5>
+                            <p class="card-text">RTX 3060, Intel i7, 16GB RAM</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-success">EN STOCK</span>
+                                <span class="fw-bold">$3'750.000</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-white">
+                            <button class="btn btn-primary w-100">Ver Detalles</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Características -->
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">¿Qué considerar al comprar una laptop?</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <i class="bi bi-cpu fs-1 text-primary mb-3"></i>
+                            <h4>Procesador</h4>
+                            <p>Elige entre Intel Core i3, i5, i7 o AMD Ryzen según tus necesidades de rendimiento.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <i class="bi bi-memory fs-1 text-primary mb-3"></i>
+                            <h4>Memoria RAM</h4>
+                            <p>8GB es lo mínimo recomendado para multitarea, 16GB para trabajo profesional.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="text-center">
+                            <i class="bi bi-hdd fs-1 text-primary mb-3"></i>
+                            <h4>Almacenamiento</h4>
+                            <p>SSD de 256GB o más para mayor velocidad y capacidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+      <footer><%- include('../partials/footer.ejs'); %></footer>
+</body>
+</html>
