@@ -6,3 +6,5 @@ const URI = `mongodb+srv://${process.env.MONGO_USER}:${process.env.MONGO_PASSWOR
 mongoose.connect(URI);
 
 module.exports = mongoose;
+
+///ddasdasdasdsad
